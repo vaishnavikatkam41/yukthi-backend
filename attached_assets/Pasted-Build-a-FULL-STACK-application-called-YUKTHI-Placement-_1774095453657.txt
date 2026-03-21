@@ -1,0 +1,146 @@
+Build a FULL STACK application called:
+
+"YUKTHI – Placement Readiness Analyzer"
+
+--------------------------------------------------
+
+IMPORTANT (STRICT RULE)
+
+The backend MUST be built ONLY using:
+Java + Spring Boot
+
+DO NOT use:
+- Node.js
+- Express.js
+- Python
+- Firebase
+
+If you generate any backend other than Java Spring Boot, regenerate.
+
+--------------------------------------------------
+
+BACKEND REQUIREMENTS (SIMPLE + STUDENT FRIENDLY)
+
+Use:
+
+- Java
+- Spring Boot
+- Spring Security (basic configuration)
+- JWT Authentication (simple implementation)
+- PostgreSQL database
+- Spring Data JPA (Hibernate)
+- Maven
+
+Keep backend code:
+- Easy to understand
+- Clean and minimal
+- Beginner-friendly (no over-complex patterns)
+
+Include:
+
+1. Entity classes
+2. Repository layer
+3. Service layer
+4. Controller layer
+5. DTO classes
+6. JWT authentication (simple)
+7. BCrypt password hashing
+8. PostgreSQL configuration
+9. Basic exception handling
+
+The backend must run using:
+mvn spring-boot:run
+
+--------------------------------------------------
+
+FRONTEND REQUIREMENTS (VERY IMPORTANT)
+
+The UI/UX must be MODERN, CLEAN, and PROFESSIONAL.
+
+Use:
+
+- React (Vite)
+- Tailwind CSS
+- React Router
+- Axios
+
+--------------------------------------------------
+
+UI/UX DESIGN REQUIREMENTS (HIGH PRIORITY)
+
+Design should feel like a real startup product.
+
+Follow:
+
+- Clean spacing and layout
+- Smooth animations
+- Modern cards and shadows
+- Gradient highlights (purple + blue)
+- Responsive design (mobile + desktop)
+
+Include:
+
+1. Dashboard UI
+   - Large stats cards
+   - Placement readiness progress bar
+   - Charts and analytics
+   - Motivational messages
+
+2. Sidebar (desktop) + Bottom navigation (mobile)
+
+3. GitHub-style Heatmap
+   - Beautiful color gradients
+   - Interactive hover effects
+
+4. Charts
+   - Bar charts
+   - Line graphs
+   - Pie charts
+
+5. Dark Mode + Light Mode
+   - Toggle button
+   - Theme persistence
+
+6. Forms
+   - Clean login/register UI
+   - Validation messages
+   - Focus animations
+
+--------------------------------------------------
+
+FEATURES
+
+- Authentication (signup, login, logout)
+- Dashboard
+- Coding tracker
+- Mock test tracker
+- Resume ATS score
+- Study tracker
+- Analytics
+- Motivation system
+
+--------------------------------------------------
+
+GENERATE IN STEPS
+
+If too large:
+
+Step 1: Backend (Spring Boot)  
+Step 2: Frontend UI  
+Step 3: Integration  
+
+--------------------------------------------------
+
+FINAL GOAL
+
+The app should:
+
+- Look like a startup product
+- Be mobile responsive
+- Have clean UI/UX
+- Have simple and understandable backend
+- Be resume-worthy
+
+--------------------------------------------------
+
+DO NOT SWITCH TO NODE.JS UNDER ANY CONDITION

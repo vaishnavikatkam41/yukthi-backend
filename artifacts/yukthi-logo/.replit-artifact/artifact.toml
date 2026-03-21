@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "YUKTHI Logo"
+version = "1.0.0"
+id = "artifacts/yukthi-logo"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24258
+
+[services.development]
+run = "pnpm --filter @workspace/yukthi-logo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/yukthi-logo", "run", "build" ]
+publicDir = "artifacts/yukthi-logo/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24258"
+BASE_PATH = "/"
