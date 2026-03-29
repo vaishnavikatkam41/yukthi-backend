@@ -1,6 +1,5 @@
 package com.yukthi.service;
 
-import com.yukthi.dto.MockTestRequest;
 import com.yukthi.entity.MockTest;
 import com.yukthi.entity.User;
 import com.yukthi.repository.MockTestRepository;
@@ -19,52 +18,27 @@ public class MockTestService {
     @Autowired
     private UserRepository userRepository;
 
-    // Add a new mock test result
-    public MockTest addTest(MockTestRequest request, String email) {
-        User user = getUserByEmail(email);
+    public MockTest saveMockTest(MockTest test, String email) {
 
-        // Calculate score percentage
-        double score = ((double) request.getCorrectAnswers() / request.getTotalQuestions()) * 100;
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        MockTest test = new MockTest();
         test.setUser(user);
-        test.setTopic(request.getTopic());
-        test.setTotalQuestions(request.getTotalQuestions());
-        test.setCorrectAnswers(request.getCorrectAnswers());
-        test.setScore(Math.round(score * 100.0) / 100.0);
-        test.setTestDate(request.getTestDate());
-        test.setRemarks(request.getRemarks());
+
+        // calculate score automatically
+        if (test.getTotalQuestions() != null && test.getCorrectAnswers() != null) {
+            double score = (test.getCorrectAnswers() * 100.0) / test.getTotalQuestions();
+            test.setScore(score);
+        }
 
         return mockTestRepository.save(test);
     }
 
-    // Get all test results for a user
-    public List<MockTest> getTestsByUser(String email) {
-        User user = getUserByEmail(email);
-        return mockTestRepository.findByUserOrderByTestDateDesc(user);
-    }
+    public List<MockTest> getUserTests(String email) {
 
-    // Get average score for a user
-    public Double getAverageScore(String email) {
-        User user = getUserByEmail(email);
-        Double avg = mockTestRepository.avgScoreByUser(user);
-        return avg != null ? Math.round(avg * 100.0) / 100.0 : 0.0;
-    }
-
-    // Delete a test
-    public void deleteTest(Long testId, String email) {
-        MockTest test = mockTestRepository.findById(testId)
-                .orElseThrow(() -> new RuntimeException("Mock test not found"));
-
-        if (!test.getUser().getEmail().equals(email)) {
-            throw new RuntimeException("Access denied");
-        }
-
-        mockTestRepository.delete(test);
-    }
-
-    private User getUserByEmail(String email) {
-        return userRepository.findByEmail(email)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
+        return mockTestRepository.findByUserOrderByTestDateDesc(user);
     }
 }

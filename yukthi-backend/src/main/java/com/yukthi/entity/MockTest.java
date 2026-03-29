@@ -1,18 +1,11 @@
 package com.yukthi.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "mock_tests")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class MockTest {
 
     @Id
@@ -24,7 +17,7 @@ public class MockTest {
     private User user;
 
     @Column(nullable = false)
-    private String topic;           // e.g. Aptitude, Reasoning, Technical
+    private String topic;
 
     @Column(name = "total_questions", nullable = false)
     private Integer totalQuestions;
@@ -33,7 +26,7 @@ public class MockTest {
     private Integer correctAnswers;
 
     @Column(nullable = false)
-    private Double score;           // percentage
+    private Double score;
 
     @Column(name = "test_date", nullable = false)
     private LocalDate testDate;
@@ -48,4 +41,44 @@ public class MockTest {
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
     }
+
+    // 🔥 GETTERS
+
+    public Long getId() { return id; }
+
+    public User getUser() { return user; }
+
+    public String getTopic() { return topic; }
+
+    public Integer getTotalQuestions() { return totalQuestions; }
+
+    public Integer getCorrectAnswers() { return correctAnswers; }
+
+    public Double getScore() { return score; }
+
+    public LocalDate getTestDate() { return testDate; }
+
+    public String getRemarks() { return remarks; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+
+    // 🔥 SETTERS
+
+    public void setId(Long id) { this.id = id; }
+
+    public void setUser(User user) { this.user = user; }
+
+    public void setTopic(String topic) { this.topic = topic; }
+
+    public void setTotalQuestions(Integer totalQuestions) { this.totalQuestions = totalQuestions; }
+
+    public void setCorrectAnswers(Integer correctAnswers) { this.correctAnswers = correctAnswers; }
+
+    public void setScore(Double score) { this.score = score; }
+
+    public void setTestDate(LocalDate testDate) { this.testDate = testDate; }
+
+    public void setRemarks(String remarks) { this.remarks = remarks; }
+
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

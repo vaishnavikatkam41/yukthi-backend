@@ -1,14 +1,8 @@
 package com.yukthi.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-
-@Data
-@AllArgsConstructor
 public class JwtResponse {
 
     private String token;
-    private String type = "Bearer";
     private Long userId;
     private String name;
     private String email;
@@ -19,4 +13,9 @@ public class JwtResponse {
         this.name = name;
         this.email = email;
     }
+
+    public String getToken() { return token; }
+    public Long getUserId() { return userId; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
 }

@@ -1,17 +1,10 @@
 package com.yukthi.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "resume_scores")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class ResumeScore {
 
     @Id
@@ -23,16 +16,24 @@ public class ResumeScore {
     private User user;
 
     @Column(name = "resume_version")
-    private String resumeVersion;   // e.g. v1, v2
+    private String resumeVersion;
 
     @Column(name = "ats_score", nullable = false)
-    private Double atsScore;        // 0 to 100
+    private Double atsScore;
 
-    @Column
-    private String keywords;        // matched keywords (comma-separated)
+    @Column(length = 1000)
+    private String keywords;
 
-    @Column
-    private String suggestions;     // improvement suggestions
+    // 🔥 ADD THIS
+    @Column(length = 1000)
+    private String skills;
+
+    // 🔥 ADD THIS
+    @Column(length = 2000)
+    private String projects;
+
+    @Column(length = 2000)
+    private String suggestions;
 
     @Column(name = "submitted_at")
     private LocalDateTime submittedAt;
@@ -41,4 +42,44 @@ public class ResumeScore {
     public void prePersist() {
         this.submittedAt = LocalDateTime.now();
     }
+
+    // ✅ GETTERS
+
+    public Long getId() { return id; }
+
+    public User getUser() { return user; }
+
+    public String getResumeVersion() { return resumeVersion; }
+
+    public Double getAtsScore() { return atsScore; }
+
+    public String getKeywords() { return keywords; }
+
+    public String getSkills() { return skills; }
+
+    public String getProjects() { return projects; }
+
+    public String getSuggestions() { return suggestions; }
+
+    public LocalDateTime getSubmittedAt() { return submittedAt; }
+
+    // ✅ SETTERS
+
+    public void setId(Long id) { this.id = id; }
+
+    public void setUser(User user) { this.user = user; }
+
+    public void setResumeVersion(String resumeVersion) { this.resumeVersion = resumeVersion; }
+
+    public void setAtsScore(Double atsScore) { this.atsScore = atsScore; }
+
+    public void setKeywords(String keywords) { this.keywords = keywords; }
+
+    public void setSkills(String skills) { this.skills = skills; }
+
+    public void setProjects(String projects) { this.projects = projects; }
+
+    public void setSuggestions(String suggestions) { this.suggestions = suggestions; }
+
+    public void setSubmittedAt(LocalDateTime submittedAt) { this.submittedAt = submittedAt; }
 }

@@ -19,9 +19,10 @@ public class CodingTrackerService {
     @Autowired
     private UserRepository userRepository;
 
-    // Add a new coding session
     public CodingSession addSession(CodingSessionRequest request, String email) {
-        User user = getUserByEmail(email);
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
         CodingSession session = new CodingSession();
         session.setUser(user);
@@ -34,33 +35,18 @@ public class CodingTrackerService {
         return codingSessionRepository.save(session);
     }
 
-    // Get all sessions for a user
     public List<CodingSession> getSessionsByUser(String email) {
-        User user = getUserByEmail(email);
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
         return codingSessionRepository.findByUserOrderBySessionDateDesc(user);
     }
 
-    // Get total problems solved
-    public Integer getTotalProblemsSolved(String email) {
-        User user = getUserByEmail(email);
+    public Integer getTotalProblems(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
         Integer total = codingSessionRepository.sumProblemsSolvedByUser(user);
         return total != null ? total : 0;
-    }
-
-    // Delete a session
-    public void deleteSession(Long sessionId, String email) {
-        CodingSession session = codingSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new RuntimeException("Session not found"));
-
-        if (!session.getUser().getEmail().equals(email)) {
-            throw new RuntimeException("Access denied");
-        }
-
-        codingSessionRepository.delete(session);
-    }
-
-    private User getUserByEmail(String email) {
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
     }
 }

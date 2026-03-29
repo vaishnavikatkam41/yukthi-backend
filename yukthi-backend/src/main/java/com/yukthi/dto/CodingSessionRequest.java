@@ -1,26 +1,24 @@
 package com.yukthi.dto;
 
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import lombok.Data;
-
 import java.time.LocalDate;
 
-@Data
 public class CodingSessionRequest {
 
-    @NotBlank(message = "Platform is required")
     private String platform;
-
-    @NotNull(message = "Problems solved is required")
-    @Min(value = 0, message = "Problems solved cannot be negative")
     private Integer problemsSolved;
-
     private String difficulty;
-
-    @NotNull(message = "Session date is required")
     private LocalDate sessionDate;
-
     private String notes;
+
+    public String getPlatform() { return platform; }
+    public Integer getProblemsSolved() { return problemsSolved; }
+    public String getDifficulty() { return difficulty; }
+    public LocalDate getSessionDate() { return sessionDate; }
+    public String getNotes() { return notes; }
+
+    public void setPlatform(String platform) { this.platform = platform; }
+    public void setProblemsSolved(Integer problemsSolved) { this.problemsSolved = problemsSolved; }
+    public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
+    public void setSessionDate(LocalDate sessionDate) { this.sessionDate = sessionDate; }
+    public void setNotes(String notes) { this.notes = notes; }
 }
